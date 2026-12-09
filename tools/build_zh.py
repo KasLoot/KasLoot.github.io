@@ -28,6 +28,7 @@ COMMON = [
     ('Yuxin_Liu_CV.pdf">CV</a>', 'Yuxin_Liu_CV.pdf">简历</a>'),
     ('<span>Yuxin Liu, London. Updated November 2026.</span>', '<span>Yuxin Liu，伦敦。更新于 2026 年 11 月。</span>'),
     ('>Email</a>', '>邮箱</a>'),
+    ('>UCL email</a>', '>UCL 邮箱</a>'),
 ]
 
 INDEX = [
