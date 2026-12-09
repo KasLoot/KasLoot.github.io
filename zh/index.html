@@ -4,9 +4,9 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Yuxin Liu — 机器人与人工智能</title>
-<meta name="description" content="Yuxin Liu，伦敦的机器人与人工智能研究者，研究能完成长时程任务、并在工作中持续进步的机器人策略。项目：RoboBrain、PrefMem、RoboTTA。">
+<meta name="description" content="Yuxin Liu 研究机器人策略如何在长时程操作任务中从自身的实践经验学习，关注任务规划、状态监控和机器人端学习。">
 <meta property="og:title" content="Yuxin Liu — 机器人与人工智能">
-<meta property="og:description" content="能完成长时程任务、并在工作中持续进步的机器人策略。">
+<meta property="og:description" content="机器人如何在长时程任务中从自己的经验学习？">
 <meta property="og:image" content="https://kasloot.github.io/assets/img/og.jpg">
 <meta property="og:locale" content="zh_CN">
 <meta property="og:type" content="website">
@@ -39,11 +39,11 @@
       <img class="portrait" src="../assets/img/yuxin.jpg" width="220" height="250" alt="Yuxin Liu 的照片">
       <div>
         <h1 id="name">Yuxin Liu</h1>
-        <p class="thesis">能完成长时程任务、并在工作中持续进步的机器人策略。</p>
-        <p class="bio">我是一名在伦敦的机器人与人工智能研究者。2026 年我在伦敦大学学院（UCL）完成机器人与人工智能硕士学位，目前在 UCL 担任助教，并在研究 RoboTTA：一种在测试阶段持续改进、面向长时程操作任务的机器人策略。此前，我在智元机器人和小米从事机器人产品与算法工作。</p>
+        <p class="thesis">机器人如何在长时程任务中从自己的经验学习？</p>
+        <p class="bio">我在伦敦研究机器人学习。我在伦敦大学学院（UCL）取得机器人与人工智能硕士学位，成绩为优等（Distinction），目前在该校担任助教并带领实验课。我目前的研究项目 RoboTTA 探讨机器人如何在测试时利用自己的观察、尝试过的动作及其结果来改进操作策略。</p>
         <ul class="affiliations" aria-label="机构">
           <li><a href="#education"><strong>UCL</strong><span>机器人与人工智能硕士，助教</span></a></li>
-          <li><a href="#experience"><strong>智元机器人</strong><span>Genie G1 HMI 与 Genie Vision</span></a></li>
+          <li><a href="#experience"><strong>智元机器人</strong><span>机器人数据采集</span></a></li>
           <li><a href="#experience"><strong>小米</strong><span>机器狗导航</span></a></li>
         </ul>
         <ul class="contact-links">
@@ -90,28 +90,28 @@
       <h2 id="research-h">研究</h2>
       <ol class="journey">
         <li>
-          <h3><span class="step" aria-hidden="true">1</span>物理智能将走向何方</h3>
-          <p>机器人学习正在从预设动作走向通用策略：接收语言和相机图像，在物理世界中行动。我认为下一步，是让机器人像人在岗位上工作那样：理解对方真正想要什么，把一项长任务坚持做完，在出错时有所察觉，并随着经验不断进步，而不只是依靠又一轮离线预训练。</p>
+          <h3><span class="step" aria-hidden="true">1</span>从实际操作中学习</h3>
+          <p>我希望机器人能在人难以接手的环境里完成长时程任务，例如维护核设施或组装空间站。安装面板时如果卡住了，机器人需要调整动作才能完成这次安装。我希望它能记住所做的调整，在安装下一块面板时用上这段经验。</p>
         </li>
         <li>
-          <h3><span class="step" aria-hidden="true">2</span>还缺少什么</h3>
+          <h3><span class="step" aria-hidden="true">2</span>机器人要克服哪些困难</h3>
           <dl class="gaps">
             <dt>闭环</dt>
-            <dd>一个从不检查每一步是否成功的策略，分不清任务已经完成还是抓取已经滑脱。机器人需要依据证据判断成功、失败与进度，并决定何时询问、重新规划或停止。</dd>
+            <dd>高层规划器可以根据相机图像判断面板卡住了，并修改计划。具体该怎样移动才能松开面板，仍要由动作策略来解决。</dd>
             <dt>长时程</dt>
-            <dd>在长任务中，小误差会不断累积；而当前的视觉-语言-动作模型往往复现训练轨迹，而不是在新场景中遵循新的指令。</dd>
+            <dd>物体滑落时，导致滑落的抓取动作可能已经超出了当前的观测窗口。保留更长的历史记录会占用更多内存，也会增加推理耗时，而机器人必须实时响应。</dd>
             <dt>自我改进</dt>
-            <dd>策略主要依靠更多数据和更多预训练来提升，还不能在部署过程中从自己的尝试中学习。</dd>
+            <dd>离线预训练和检索到的示范可以为策略提供既有经验。遇到没见过的故障、手头数据又很少时，策略能否在设备上学会一种纠正动作，并在上下文重置后保留下来？</dd>
           </dl>
         </li>
         <li>
           <h3><span class="step" aria-hidden="true">3</span>我的工作如何衔接</h3>
-          <p class="fit-intro">RoboBrain 和 PrefMem 在策略之外闭合回路；我当前的研究 RoboTTA 则把这个回路搬进策略内部，让机器人在工作中自我改进。RoboAstra 是它们汇合的地方。</p>
+          <p class="fit-intro">PrefMem 根据用户意图制定计划，RoboBrain 监控执行过程。我正在开发 RoboAstra，把这两项能力结合起来。RoboTTA 则关注系统的另一层，即执行计划并从实际操作中学习的动作策略。</p>
           <ul class="fit">
             <li><div class="who"><a href="robobrain/">RoboBrain</a><span>可运行的系统</span></div><p>依据视觉证据，实时判断成功、失败与进度。</p><ul class="chips" aria-label="对应的缺口"><li>闭环</li></ul></li>
             <li><div class="who"><a href="prefmem/">PrefMem</a><span>硕士毕业论文，2026</span></div><p>先确认用户想要什么，再逐步规划、检查每一步，并在宣告任务完成前进行核验。</p><ul class="chips" aria-label="对应的缺口"><li>闭环</li><li>长时程</li></ul></li>
-            <li><div class="who"><a href="#robotta">RoboTTA</a><span>研究进行中</span></div><p>一种能记住自己看到了什么、尝试了什么、结果如何，并在执行中更新这段记忆的策略。</p><ul class="chips" aria-label="对应的缺口"><li>长时程</li><li>自我改进</li></ul></li>
-            <li><div class="who"><a href="#roboastra">RoboAstra</a><span>开发中</span></div><p>一个整合 PrefMem 与 RoboBrain 的系统，并在执行智能体无法恢复的场景中引入 VLM 驱动的控制。</p><ul class="chips" aria-label="对应的缺口"><li>闭环</li><li>长时程</li></ul></li>
+            <li><div class="who"><a href="#robotta">RoboTTA</a><span>研究进行中</span></div><p>我研究策略在两次尝试之间应该保留哪些观察、动作和结果。</p><ul class="chips" aria-label="对应的缺口"><li>长时程</li><li>自我改进</li></ul></li>
+            <li><div class="who"><a href="#roboastra">RoboAstra</a><span>开发中</span></div><p>我正在整合规划和监控，并探索如何在执行智能体遇到困难时用视觉语言模型引导恢复。</p><ul class="chips" aria-label="对应的缺口"><li>闭环</li><li>长时程</li></ul></li>
           </ul>
         </li>
       </ol>
@@ -167,7 +167,7 @@
           <div>
             <h3 id="pm-h"><a href="prefmem/" style="color:inherit;text-decoration:none">PrefMem</a></h3>
             <p class="meta"><span>2026 年 4 月至 9 月</span><span>UCL 硕士毕业论文</span><span>导师：Dr Valerio Modugno</span></p>
-            <p>一个具备偏好感知、以证据为门控的智能体层，可置于任意机器人动作执行器之上。五个与模型交互的智能体分别负责对话、偏好记忆、规划、单步监控和最终验证，确定性运行时则掌管目标、确认、状态转换与恢复。无需任何训练。</p>
+            <p>在硕士毕业项目中，我开发了一套系统，可根据用户偏好规划机器人任务，并检查每一步的结果。系统经用户同意保存偏好，再通过三级过滤筛选出与当前用户和任务相关的偏好。系统会在执行前检查指令，并由独立验证器检查最终场景，判断是否还有未完成的工作。</p>
             <ul class="facts">
               <li><b>0 → 36</b><span>记忆中有一条相关偏好后，36 个目标中无需提问即可确定的数量</span></li>
               <li><b>21/21</b><span>被验证器发现的明显未完成状态；没有验证器时为 0/21</span></li>
@@ -183,7 +183,7 @@
         <article class="plate" id="robotta" aria-labelledby="tta-h">
           <figure class="media figure-box" style="margin:0">
             <svg class="mini" viewBox="0 0 520 290" role="img" aria-labelledby="tta-fig">
-              <title id="tta-fig">RoboTTA 设计：策略依据当前画面和执行记忆行动；执行过程中，记忆会随机器人观察到的内容、尝试的动作及其结果不断更新。</title>
+              <title id="tta-fig">RoboTTA 的拟议设计。策略根据当前观察，以及先前动作和结果的记忆来选择下一步动作。</title>
               <defs><marker id="mt" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path class="arrowhead" d="M0,0 L10,5 L0,10 z"/></marker></defs>
               <path class="edge" d="M164,59 H183" marker-end="url(#mt)"/>
               <path class="edge" d="M334,59 H353" marker-end="url(#mt)"/>
@@ -200,16 +200,16 @@
               <rect class="group" x="16" y="232" width="488" height="44" rx="10"/>
               <text class="note" x="32" y="259">记忆候选架构：TTT 层、液态神经网络、Mamba、RNN</text>
             </svg>
-            <figcaption>策略的设计思路</figcaption>
+            <figcaption>拟议的策略设计</figcaption>
           </figure>
           <div>
             <h3 id="tta-h">RoboTTA</h3>
             <p class="meta"><span>2026 年 10 月至今</span><span>Robotic Test-time Advancement Policy</span><span class="status-note">研究进行中</span></p>
-            <p>一种在工作中不断进步的机器人策略。RoboTTA 维护一份执行记忆，记录机器人观察到了什么、尝试了哪些动作以及产生了什么结果，并在测试阶段持续更新这份记忆。每一步都参考此前的尝试来决定，让长时程任务在小误差累积时仍能保持正轨，也让策略在部署期间不断改进，而无需大规模的新数据采集或预训练。</p>
+            <p>我正在研究如何让操作策略在执行任务时更新记忆。例如，物体滑落后，机器人调整了抓取方式。等最初的画面已经移出上下文时，策略需要保留什么，才能继续用得上这次调整？</p>
             <ul class="facts">
               <li><b>记忆</b><span>包括观察、已尝试的动作及其结果，在执行中持续更新</span></li>
-              <li><b>测试阶段</b><span>策略在运行中改进，而不必等待下一轮训练</span></li>
-              <li><b>4</b><span>种正在比较的记忆架构：测试时训练（TTT）层、液态神经网络、Mamba 和循环神经网络</span></li>
+              <li><b>测试时学习</b><span>在机器人上学习，同时满足实时控制对内存和响应时间的限制</span></li>
+              <li><b>4</b><span>种候选架构包括测试时训练层、液态神经网络、Mamba 和循环神经网络</span></li>
             </ul>
           </div>
         </article>
@@ -241,13 +241,14 @@
           <div>
             <h3 id="astra-h">RoboAstra</h3>
             <p class="meta"><span>2026 年 9 月至今</span><span>个人项目</span><span class="status-note">开发中</span></p>
-            <p>一个由自然语言指令驱动的端到端机器人控制系统。它将把 PrefMem 和 RoboBrain 的全部功能整合进同一个系统，并为执行智能体无法恢复的场景加入 VLM 驱动的控制。</p>
+            <p>我正在开发一套可接收自然语言指令的机器人控制系统。我计划将 PrefMem 的偏好记忆与规划和 RoboBrain 的监控结合起来，并在执行智能体遇到困难时用视觉语言模型引导恢复。</p>
             <ul class="facts">
               <li><b>2 合 1</b><span>PrefMem 的交互与记忆，加上 RoboBrain 的监控</span></li>
-              <li><b>VLM</b><span>在执行智能体无法恢复时接管的控制</span></li>
-              <li><b>4 类应用</b><span>工业任务管理、自动数据采集、家用机器人和服务机器人</span></li>
+              <li><b>VLM</b><span>计划在执行智能体无法自行恢复时提供后备控制</span></li>
+              <li><b>4 类应用</b><span>预期用于工业任务管理、数据采集、家用机器人和服务机器人</span></li>
             </ul>
             <ul class="links">
+              <li><a class="btn" href="https://github.com/KasLoot/RoboAstra">代码</a></li>
               <li><a class="btn" href="prefmem/">PrefMem</a></li>
               <li><a class="btn" href="robobrain/">RoboBrain</a></li>
             </ul>
@@ -257,8 +258,8 @@
         <h3 class="sub-title">早期项目</h3>
         <ul class="rows">
           <li><span class="when">2026 年 5 月</span><div><h4><a href="https://github.com/KasLoot/Intelligent_Planner">Intelligent Planner</a></h4><span class="role">小组项目，由我主导设计与开发</span><p>一个 VLM 驱动的旅行智能体：涵盖交通、餐厅和住宿预订、兴趣点、多日行程规划与预算管理。</p></div></li>
-          <li><span class="when">2025 年 10 月</span><div><h4><a href="https://github.com/KasLoot/Query_Distribution_System">Query Distribution System</a></h4><span class="role">小组项目，由我主导设计与开发</span><p>一个智能体系统，可将客户反馈转化为功能或修复需求，并分配负责人和优先级。</p></div></li>
-          <li><span class="when">2023</span><div><h4>海洋动物实时检测与跟踪</h4><span class="role">伯明翰大学本科毕业论文</span><p>一个基于 CNN 的检测与跟踪模型，可在动物被遮挡时持续跟踪，并用卡尔曼滤波稳定轨迹。数据集由我标注，包括被遮挡的样本。</p></div></li>
+          <li><span class="when">2025 年 10 月</span><div><h4><a href="https://github.com/KasLoot/Query_Distribution_System">Query Distribution System</a></h4><span class="role">小组项目，由我主导设计与开发</span><p>这个视觉语言智能体把客户反馈转化为功能需求或修复请求，并为每项请求分配负责人、确定优先级。</p></div></li>
+          <li><span class="when">2023 年 1 月至 6 月</span><div><h4>海洋动物实时检测与跟踪</h4><span class="role">伯明翰大学本科毕业论文</span><p>我标注了动物被障碍物遮挡时的画面，训练了基于卷积神经网络的检测与跟踪模型，并用卡尔曼滤波稳定跟踪轨迹。</p></div></li>
         </ul>
       </div>
     </div>
@@ -270,12 +271,12 @@
       <ol class="pubs">
         <li>
           <a class="title" href="https://doi.org/10.1016/j.aej.2025.03.103">Cancer diagnosis in smart healthcare: Optimisation of the MamCancerX model's multiple instance learning framework</a>
-          <span class="authors">Yuliang Gai, Ji Hao, <b>Yuxin Liu</b>, Minghao Li. <span class="venue">Alexandria Engineering Journal</span>, 2025.</span>
+          <span class="authors">Yuliang Gai, Ji Hao, <b>Yuxin Liu</b>, Minghao Li. <span class="venue">Alexandria Engineering Journal</span>，<time datetime="2025-06">2025 年 6 月</time>。</span>
           <p class="contrib">我参与整理病理图像数据，并参与验证 MamCancerX——一种用于全切片图像分类的多示例学习模型，在 CAMELYON16 和 BRACS 上进行了评估。</p>
         </li>
         <li>
           <a class="title" href="https://link.springer.com/article/10.1007/s10723-023-09709-3">Markovian with Federated Deep Recurrent Neural Network for Edge—IoMT to Improve Healthcare in Smart Cities</a>
-          <span class="authors">Yuliang Gai, <b>Yuxin Liu</b>, Minghao Li, Shengcheng Yang. <span class="venue">Journal of Grid Computing</span> 22, 2024.</span>
+          <span class="authors">Yuliang Gai, <b>Yuxin Liu</b>, Minghao Li, Shengcheng Yang. <span class="venue">Journal of Grid Computing</span> 第 22 卷，<time datetime="2024-03">2024 年 3 月</time>。</span>
           <p class="contrib">我负责整理实验数据，并参与验证 MDP-FDRNN——一种在医疗边缘设备之间分配计算资源的联邦循环神经网络。</p>
         </li>
       </ol>
@@ -287,12 +288,12 @@
       <h2 id="exp-h">经历</h2>
       <div>
         <ol class="timeline" aria-label="业界经历">
-          <li><span class="when">2024 年 10 月至 2025 年 4 月</span><div><h4>智元机器人（AgiBot）</h4><p class="role">产品经理实习生，Genie 部门</p><ul><li>设计并上线 Genie G1 人机交互界面（HMI）——一款用于采集机器人数据的端侧软件。</li><li>设计并上线 Genie Vision——机器人数据采集系统的 VR 软件。</li><li>支持 Genie Studio 的国际化产品设计。</li></ul></div></li>
-          <li><span class="when">2024 年 4 月至 8 月</span><div><h4>小米（Xiaomi Robotics）</h4><p class="role">算法工程师实习生</p><ul><li>研究并设计机器狗导航模型。</li><li>开发数据管线和训练框架。</li></ul></div></li>
+          <li><span class="when">2024 年 10 月至 2025 年 4 月</span><div><h4>智元机器人（AgiBot）</h4><p class="role">产品经理实习生，Genie 部门</p><ul><li>负责 Genie G1 人机界面的产品设计。</li><li>设计了用于机器人数据采集的 VR 应用。</li><li>支持 Genie Studio 的国际化产品设计。</li></ul></div></li>
+          <li><span class="when">2024 年 4 月至 8 月</span><div><h4>小米（Xiaomi Robotics）</h4><p class="role">算法工程师实习生</p><ul><li>研究并训练四足机器人的视觉导航模型。</li><li>为机器人团队整理来自多个来源的训练数据。</li></ul></div></li>
         </ol>
         <p class="sub-h">教学</p>
         <ol class="timeline" aria-label="教学">
-          <li><span class="when">2026 年 10 月至今</span><div><h4>伦敦大学学院（UCL）</h4><p class="role">助教，机器人与人工智能硕士及物联网硕士项目</p><p style="margin:0">我负责带领以下课程的实验课：机器人中的机器学习、运动规划与建模、估计与控制、嵌入式系统设计，以及场景理解与态势感知。</p></div></li>
+          <li><span class="when">2026 年 10 月至今</span><div><h4>伦敦大学学院（UCL）</h4><p class="role">机器人与人工智能硕士项目、物联网硕士项目助教</p><p style="margin:0">我负责带领以下课程的实验课：机器人中的机器学习、运动规划与建模、估计与控制、嵌入式系统设计，以及场景理解与态势感知。</p></div></li>
         </ol>
       </div>
     </div>
@@ -302,8 +303,8 @@
     <div class="wrap section-grid">
       <h2 id="edu-h">教育</h2>
       <ol class="timeline">
-        <li><span class="when">2025 年 9 月至 2026 年 9 月</span><div><h4>伦敦大学学院（UCL）</h4><p class="role">机器人与人工智能硕士，计算机科学系</p><p style="margin:0">毕业论文：<a href="prefmem/">PrefMem</a>，一个以偏好和证据为门控的机器人操作智能体系统。导师：Dr Valerio Modugno，UCL 智能机器人组。</p></div></li>
-        <li><span class="when">2020 年 9 月至 2023 年 6 月</span><div><h4>伯明翰大学</h4><p class="role">计算机科学与人工智能学士</p><p style="margin:0">毕业论文：海洋动物实时目标检测与跟踪。导师：Dr Minqing Li。</p></div></li>
+        <li><span class="when">2023 年 9 月至 2026 年 9 月</span><div><h4>伦敦大学学院（UCL）</h4><p class="role">计算机科学系，机器人与人工智能理学硕士，优等（Distinction）</p><p style="margin:0">毕业论文：<a href="prefmem/">PrefMem</a>，一个以偏好和证据为门控的机器人操作智能体系统。导师：Dr Valerio Modugno，UCL 智能机器人组。</p></div></li>
+        <li><span class="when">2020 年 9 月至 2023 年 6 月</span><div><h4>伯明翰大学</h4><p class="role">计算机科学与人工智能荣誉理学学士，二等一级荣誉（2:1）</p><p style="margin:0">毕业论文：海洋动物实时目标检测与跟踪。导师：Dr Minqing Li。</p></div></li>
       </ol>
     </div>
   </section>
@@ -325,7 +326,7 @@
 
 <footer class="site-foot">
   <div class="wrap">
-    <span>Yuxin Liu，伦敦。更新于 2026 年 11 月。</span>
+    <span>Yuxin Liu，伦敦。更新于 2026 年 12 月。</span>
     <span><a href="mailto:slyx361@outlook.com">邮箱</a>&nbsp;&nbsp; <a href="mailto:yuxin.liu.23@ucl.ac.uk">UCL 邮箱</a>&nbsp;&nbsp; <a href="https://github.com/KasLoot">GitHub</a>&nbsp;&nbsp; <a href="https://www.linkedin.com/in/yuxin-liu-a08b32296/">LinkedIn</a></span>
   </div>
 </footer>

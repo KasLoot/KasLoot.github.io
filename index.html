@@ -4,9 +4,9 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Yuxin Liu — Robotics and AI</title>
-<meta name="description" content="Yuxin Liu, robotics and AI researcher in London. Robot policies that finish long tasks and keep improving while they work. RoboBrain, PrefMem, RoboTTA.">
+<meta name="description" content="Yuxin Liu studies how robot policies can learn from physical experience during long-horizon manipulation. Research at the intersection of planning, monitoring and on-device learning.">
 <meta property="og:title" content="Yuxin Liu — Robotics and AI">
-<meta property="og:description" content="Robot policies that finish long tasks and keep improving while they work.">
+<meta property="og:description" content="How can robots learn from their own experience during long tasks?">
 <meta property="og:image" content="https://kasloot.github.io/assets/img/og.jpg">
 <meta property="og:type" content="website">
 <meta name="twitter:card" content="summary_large_image">
@@ -38,11 +38,11 @@
       <img class="portrait" src="assets/img/yuxin.jpg" width="220" height="250" alt="Portrait of Yuxin Liu">
       <div>
         <h1 id="name">Yuxin Liu</h1>
-        <p class="thesis">Robot policies that finish long tasks and keep improving while they work.</p>
-        <p class="bio">I'm a robotics and AI researcher in London. I completed the MSc in Robotics and Artificial Intelligence at UCL in 2026, where I now teach, and I'm now working on RoboTTA, a robot policy that improves at test time on long-horizon manipulation. Before that I worked on robot products and algorithms at AgiBot and Xiaomi.</p>
+        <p class="thesis">How can robots learn from their own experience during long tasks?</p>
+        <p class="bio">I study robot learning in London. I earned an MSc in Robotics and Artificial Intelligence with Distinction at UCL, where I now lead labs as a teaching assistant. My current research, RoboTTA, asks how a robot could improve its manipulation policy at test time using its own observations, actions and their outcomes.</p>
         <ul class="affiliations" aria-label="Affiliations">
           <li><a href="#education"><strong>UCL</strong><span>MSc Robotics and AI, teaching assistant</span></a></li>
-          <li><a href="#experience"><strong>AgiBot</strong><span>Genie G1 HMI and Genie Vision</span></a></li>
+          <li><a href="#experience"><strong>AgiBot</strong><span>Robot data collection</span></a></li>
           <li><a href="#experience"><strong>Xiaomi</strong><span>Robot-dog navigation</span></a></li>
         </ul>
         <ul class="contact-links">
@@ -89,28 +89,28 @@
       <h2 id="research-h">Research</h2>
       <ol class="journey">
         <li>
-          <h3><span class="step" aria-hidden="true">1</span>Where physical intelligence is heading</h3>
-          <p>Robot learning is moving from scripted motions to general-purpose policies that take language and camera images and act in the physical world. I think the next step is robots that work the way people do on a job: they understand what someone actually wants, carry a long task through to the end, notice when something goes wrong, and get better with experience, not only through another round of offline pre-training.</p>
+          <h3><span class="step" aria-hidden="true">1</span>Learning from physical experience</h3>
+          <p>I want robots to carry out long tasks in places where a person cannot easily take over, from maintaining a nuclear facility to assembling a space station. If a panel jams during installation, a robot needs to adjust its approach to finish the job. I want it to carry that correction into the next installation.</p>
         </li>
         <li>
-          <h3><span class="step" aria-hidden="true">2</span>What's still missing</h3>
+          <h3><span class="step" aria-hidden="true">2</span>What makes this difficult</h3>
           <dl class="gaps">
             <dt>Closed loop</dt>
-            <dd>A policy that never checks whether a step worked can't tell a finished task from a slipped grasp. Robots need to judge success, failure and progress from evidence, and decide when to ask, replan or stop.</dd>
+            <dd>A high-level planner can recognise a jam from camera images and revise the plan. The action policy still has to find a movement that frees the panel.</dd>
             <dt>Long horizon</dt>
-            <dd>Small errors compound over long tasks, and current vision-language-action models tend to replay training trajectories instead of following a new instruction in a new scene.</dd>
+            <dd>By the time an object slips, the grasp that caused it may be outside the observation window. Keeping a longer history costs memory and inference time on a robot that must react in real time.</dd>
             <dt>Self-improvement</dt>
-            <dd>Policies mostly improve through more data and more pre-training. They don't yet learn from their own attempts while they are deployed.</dd>
+            <dd>Offline pretraining and retrieved demonstrations give a policy prior experience. When it meets an unfamiliar failure with little data, can it learn a correction on the device and retain it after its context resets?</dd>
           </dl>
         </li>
         <li>
           <h3><span class="step" aria-hidden="true">3</span>How my work fits together</h3>
-          <p class="fit-intro">RoboBrain and PrefMem close the loop from outside the policy. RoboTTA, my current research, moves that loop inside the policy, so the robot itself improves while it works. RoboAstra is where they come together.</p>
+          <p class="fit-intro">PrefMem plans from user intent and RoboBrain monitors execution. I am developing RoboAstra to bring those functions together. With RoboTTA, I study the other layer of the system, the action policy that has to learn from carrying out the plan.</p>
           <ul class="fit">
             <li><div class="who"><a href="robobrain/">RoboBrain</a><span>Working system</span></div><p>Judges success, failure and progress from visual evidence, in real time.</p><ul class="chips" aria-label="Addresses"><li>Closed loop</li></ul></li>
             <li><div class="who"><a href="prefmem/">PrefMem</a><span>MSc dissertation, 2026</span></div><p>Confirms what the user wants, plans one step at a time, checks each step and verifies completion before calling the task done.</p><ul class="chips" aria-label="Addresses"><li>Closed loop</li><li>Long horizon</li></ul></li>
-            <li><div class="who"><a href="#robotta">RoboTTA</a><span>Ongoing research</span></div><p>A policy that remembers what it saw, what it tried and what happened, and updates that memory during execution.</p><ul class="chips" aria-label="Addresses"><li>Long horizon</li><li>Self-improvement</li></ul></li>
-            <li><div class="who"><a href="#roboastra">RoboAstra</a><span>In development</span></div><p>One system combining PrefMem and RoboBrain, with VLM-driven control for scenes the execution agent can't recover from.</p><ul class="chips" aria-label="Addresses"><li>Closed loop</li><li>Long horizon</li></ul></li>
+            <li><div class="who"><a href="#robotta">RoboTTA</a><span>Ongoing research</span></div><p>I study which observations, actions and outcomes a policy should retain between attempts.</p><ul class="chips" aria-label="Addresses"><li>Long horizon</li><li>Self-improvement</li></ul></li>
+            <li><div class="who"><a href="#roboastra">RoboAstra</a><span>In development</span></div><p>I am bringing planning and monitoring together, with vision-language control as a fallback when the execution agent gets stuck.</p><ul class="chips" aria-label="Addresses"><li>Closed loop</li><li>Long horizon</li></ul></li>
           </ul>
         </li>
       </ol>
@@ -166,7 +166,7 @@
           <div>
             <h3 id="pm-h"><a href="prefmem/" style="color:inherit;text-decoration:none">PrefMem</a></h3>
             <p class="meta"><span>Apr – Sep 2026</span><span>MSc dissertation, UCL</span><span>Supervisor: Dr Valerio Modugno</span></p>
-            <p>A preference-aware, evidence-gated agentic layer above any robot action executor. Five model-facing agents handle conversation, preference memory, planning, step monitoring and final validation, while a deterministic runtime owns the goal, confirmation, state transitions and recovery. It needs no training.</p>
+            <p>For my MSc dissertation, I built a system that plans robot tasks around user preferences and checks the outcome of each step. It stores preferences with consent and uses a three-stage filter to select those relevant to the user and task. It screens commands before execution, and an independent validator checks the final scene for unfinished work.</p>
             <ul class="facts">
               <li><b>0 → 36</b><span>of 36 goals resolved without asking, once one relevant preference is in memory</span></li>
               <li><b>21/21</b><span>visibly incomplete states caught by the Validator, against 0/21 without it</span></li>
@@ -182,7 +182,7 @@
         <article class="plate" id="robotta" aria-labelledby="tta-h">
           <figure class="media figure-box" style="margin:0">
             <svg class="mini" viewBox="0 0 520 290" role="img" aria-labelledby="tta-fig">
-              <title id="tta-fig">RoboTTA design: the policy acts on the current view and an execution memory, and the memory is updated during execution with what the robot observed, which action it tried and what happened.</title>
+              <title id="tta-fig">Proposed RoboTTA design. The policy chooses an action using the current observation and a memory of earlier actions and their outcomes.</title>
               <defs><marker id="mt" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path class="arrowhead" d="M0,0 L10,5 L0,10 z"/></marker></defs>
               <path class="edge" d="M164,59 H183" marker-end="url(#mt)"/>
               <path class="edge" d="M334,59 H353" marker-end="url(#mt)"/>
@@ -199,16 +199,16 @@
               <rect class="group" x="16" y="232" width="488" height="44" rx="10"/>
               <text class="note" x="32" y="259">Memory candidates: TTT layers, liquid networks, Mamba, RNNs</text>
             </svg>
-            <figcaption>How the policy is designed</figcaption>
+            <figcaption>Proposed policy design</figcaption>
           </figure>
           <div>
             <h3 id="tta-h">RoboTTA</h3>
             <p class="meta"><span>Oct 2026 – present</span><span>Robotic Test-time Advancement Policy</span><span class="status-note">Ongoing research</span></p>
-            <p>A robot policy that improves while it works. RoboTTA keeps an execution memory of what the robot observed, which actions it tried and what happened as a result, and updates that memory at test time. Each step is chosen with the earlier attempts in view, which keeps long-horizon tasks on track as small errors build up, and lets the policy get better during deployment without massive new data collection or pre-training.</p>
+            <p>I am investigating how to update a manipulation policy’s memory during execution. For example, if a robot changes its grasp after an object slips, what should it retain so that the correction still helps once the original camera frames have dropped out of context?</p>
             <ul class="facts">
               <li><b>Memory</b><span>of observations, attempted actions and their outcomes, updated during execution</span></li>
-              <li><b>Test time</b><span>the policy improves while it runs, instead of waiting for the next round of training</span></li>
-              <li><b>4</b><span>memory architectures under comparison: test-time training layers, liquid neural networks, Mamba and recurrent networks</span></li>
+              <li><b>Test time</b><span>learning on the robot within the memory and timing limits of real-time control</span></li>
+              <li><b>4</b><span>candidate architectures include test-time training layers, liquid neural networks, Mamba and recurrent neural networks</span></li>
             </ul>
           </div>
         </article>
@@ -240,13 +240,14 @@
           <div>
             <h3 id="astra-h">RoboAstra</h3>
             <p class="meta"><span>Sep 2026 – present</span><span>Individual project</span><span class="status-note">In development</span></p>
-            <p>An end-to-end robot control system driven by natural-language instructions. It will bring every feature of PrefMem and RoboBrain into one system, and adds VLM-driven control for scenes the execution agent can't recover from.</p>
+            <p>I am developing a robot control system that takes instructions in natural language. The plan is to combine PrefMem’s preference memory and planning with RoboBrain’s monitoring, and to use a vision-language model to guide recovery when the execution agent gets stuck.</p>
             <ul class="facts">
               <li><b>2 in 1</b><span>PrefMem's interaction and memory with RoboBrain's monitoring</span></li>
-              <li><b>VLM</b><span>control that takes over when the execution agent can't recover</span></li>
-              <li><b>4 uses</b><span>industrial task management, automatic data collection, household robots and service robots</span></li>
+              <li><b>VLM</b><span>planned fallback for situations the execution agent cannot recover from</span></li>
+              <li><b>4 uses</b><span>intended applications in industrial task management, data collection, household robots and service robots</span></li>
             </ul>
             <ul class="links">
+              <li><a class="btn" href="https://github.com/KasLoot/RoboAstra">Code</a></li>
               <li><a class="btn" href="prefmem/">PrefMem</a></li>
               <li><a class="btn" href="robobrain/">RoboBrain</a></li>
             </ul>
@@ -256,8 +257,8 @@
         <h3 class="sub-title">Earlier projects</h3>
         <ul class="rows">
           <li><span class="when">May 2026</span><div><h4><a href="https://github.com/KasLoot/Intelligent_Planner">Intelligent Planner</a></h4><span class="role">Group project, I led design and development</span><p>A VLM-driven agent for travel: transport, restaurant and accommodation booking, points of interest, multi-day plans and budget tracking.</p></div></li>
-          <li><span class="when">Oct 2025</span><div><h4><a href="https://github.com/KasLoot/Query_Distribution_System">Query Distribution System</a></h4><span class="role">Group project, I led design and development</span><p>An agentic system that turns customer feedback into feature or fix requests, then assigns an owner and a priority.</p></div></li>
-          <li><span class="when">2023</span><div><h4>Real-time detection and tracking of marine animals</h4><span class="role">BSc dissertation, University of Birmingham</span><p>A CNN detector and tracker that keeps following animals behind obstacles, stabilised with a Kalman filter. I annotated the dataset, including the occluded cases.</p></div></li>
+          <li><span class="when">Oct 2025</span><div><h4><a href="https://github.com/KasLoot/Query_Distribution_System">Query Distribution System</a></h4><span class="role">Group project, I led design and development</span><p>A vision-language agent that turns customer feedback into feature or fix requests, then assigns an owner and a priority.</p></div></li>
+          <li><span class="when">Jan – Jun 2023</span><div><h4>Real-time detection and tracking of marine animals</h4><span class="role">BSc dissertation, University of Birmingham</span><p>I annotated footage of animals passing behind obstacles, trained a convolutional detector and tracker, and used a Kalman filter to stabilise the tracks.</p></div></li>
         </ul>
       </div>
     </div>
@@ -269,12 +270,12 @@
       <ol class="pubs">
         <li>
           <a class="title" href="https://doi.org/10.1016/j.aej.2025.03.103">Cancer diagnosis in smart healthcare: Optimisation of the MamCancerX model's multiple instance learning framework</a>
-          <span class="authors">Yuliang Gai, Ji Hao, <b>Yuxin Liu</b>, Minghao Li. <span class="venue">Alexandria Engineering Journal</span>, 2025.</span>
+          <span class="authors">Yuliang Gai, Ji Hao, <b>Yuxin Liu</b>, Minghao Li. <span class="venue">Alexandria Engineering Journal</span>, <time datetime="2025-06">June 2025</time>.</span>
           <p class="contrib">I helped curate pathology image data and validate MamCancerX, a multiple-instance learning model for classifying whole-slide images, evaluated on CAMELYON16 and BRACS.</p>
         </li>
         <li>
           <a class="title" href="https://link.springer.com/article/10.1007/s10723-023-09709-3">Markovian with Federated Deep Recurrent Neural Network for Edge—IoMT to Improve Healthcare in Smart Cities</a>
-          <span class="authors">Yuliang Gai, <b>Yuxin Liu</b>, Minghao Li, Shengcheng Yang. <span class="venue">Journal of Grid Computing</span> 22, 2024.</span>
+          <span class="authors">Yuliang Gai, <b>Yuxin Liu</b>, Minghao Li, Shengcheng Yang. <span class="venue">Journal of Grid Computing</span> 22, <time datetime="2024-03">March 2024</time>.</span>
           <p class="contrib">I curated the experimental data and helped validate MDP-FDRNN, a federated recurrent network for allocating computing resources across healthcare edge devices.</p>
         </li>
       </ol>
@@ -286,12 +287,12 @@
       <h2 id="exp-h">Experience</h2>
       <div>
         <ol class="timeline" aria-label="Industry experience">
-          <li><span class="when">Oct 2024 – Apr 2025</span><div><h4>AgiBot</h4><p class="role">Product manager intern, Genie department</p><ul><li>Designed and shipped the Genie G1 human–machine interface (HMI), the edge-device software for collecting robot data.</li><li>Designed and shipped Genie Vision, the VR software for the robot data-collection system.</li><li>Supported international product design for Genie Studio.</li></ul></div></li>
-          <li><span class="when">Apr – Aug 2024</span><div><h4>Xiaomi Robotics</h4><p class="role">Algorithm engineer intern</p><ul><li>Researched and designed navigation models for robot dogs.</li><li>Developed a data pipeline and a training framework.</li></ul></div></li>
+          <li><span class="when">Oct 2024 – Apr 2025</span><div><h4>AgiBot</h4><p class="role">Product manager intern, Genie department</p><ul><li>Led product design for the Genie G1 human–machine interface.</li><li>Designed the VR application for robot data collection.</li><li>Supported international product design for Genie Studio.</li></ul></div></li>
+          <li><span class="when">Apr – Aug 2024</span><div><h4>Xiaomi Robotics</h4><p class="role">Algorithm engineer intern</p><ul><li>Researched and trained visual navigation models for quadruped robots.</li><li>Prepared training data from multiple sources for the robotics team.</li></ul></div></li>
         </ol>
         <p class="sub-h">Teaching</p>
         <ol class="timeline" aria-label="Teaching">
-          <li><span class="when">Oct 2026 – present</span><div><h4>University College London</h4><p class="role">Teaching assistant, MSc Robotics and AI and MSc Internet of Things</p><p style="margin:0">I lead lab sessions in machine learning for robotics, motion planning and modelling, estimation and control, embedded-systems design, and scene understanding and situational awareness.</p></div></li>
+          <li><span class="when">Oct 2026 – present</span><div><h4>University College London</h4><p class="role">Teaching assistant for the MSc in Robotics and Artificial Intelligence and the MSc in Internet of Things</p><p style="margin:0">I lead lab sessions in machine learning for robotics, motion planning and modelling, estimation and control, embedded-systems design, and scene understanding and situational awareness.</p></div></li>
         </ol>
       </div>
     </div>
@@ -301,8 +302,8 @@
     <div class="wrap section-grid">
       <h2 id="edu-h">Education</h2>
       <ol class="timeline">
-        <li><span class="when">Sep 2025 – Sep 2026</span><div><h4>University College London</h4><p class="role">MSc Robotics and Artificial Intelligence, Department of Computer Science</p><p style="margin:0">Dissertation: <a href="prefmem/">PrefMem</a>, a preference- and evidence-gated agentic system for robotic manipulation. Supervised by Dr Valerio Modugno, UCL Intelligent Robotics Group.</p></div></li>
-        <li><span class="when">Sep 2020 – Jun 2023</span><div><h4>University of Birmingham</h4><p class="role">BSc Computer Science and Artificial Intelligence</p><p style="margin:0">Dissertation: real-time object detection and tracking for marine animals. Supervised by Dr Minqing Li.</p></div></li>
+        <li><span class="when">Sep 2023 – Sep 2026</span><div><h4>University College London</h4><p class="role">MSc Robotics and Artificial Intelligence (Distinction), Department of Computer Science</p><p style="margin:0">Dissertation: <a href="prefmem/">PrefMem</a>, a preference- and evidence-gated agentic system for robotic manipulation. Supervised by Dr Valerio Modugno, UCL Intelligent Robotics Group.</p></div></li>
+        <li><span class="when">Sep 2020 – Jun 2023</span><div><h4>University of Birmingham</h4><p class="role">BSc (Hons) Computer Science and Artificial Intelligence, Upper Second-Class Honours (2:1)</p><p style="margin:0">Dissertation: real-time object detection and tracking for marine animals. Supervised by Dr Minqing Li.</p></div></li>
       </ol>
     </div>
   </section>
@@ -324,7 +325,7 @@
 
 <footer class="site-foot">
   <div class="wrap">
-    <span>Yuxin Liu, London. Updated November 2026.</span>
+    <span>Yuxin Liu, London. Updated December 2026.</span>
     <span><a href="mailto:slyx361@outlook.com">Email</a>&nbsp;&nbsp; <a href="mailto:yuxin.liu.23@ucl.ac.uk">UCL email</a>&nbsp;&nbsp; <a href="https://github.com/KasLoot">GitHub</a>&nbsp;&nbsp; <a href="https://www.linkedin.com/in/yuxin-liu-a08b32296/">LinkedIn</a></span>
   </div>
 </footer>
