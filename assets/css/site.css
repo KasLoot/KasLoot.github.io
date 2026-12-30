@@ -591,8 +591,8 @@ html:has(.demo-dialog[open]) { overflow: hidden; }
   .hero .bio { margin-top: 16px; font-size: 16px; }
   .affiliations { display: grid; gap: 4px; margin: 14px 0; }
   .affiliations li { border: 0; margin: 0; padding: 0; }
-  .affiliations a { display: grid; grid-template-columns: 65px 1fr; align-items: baseline; line-height: 1.4; }
-  .affiliations strong, .affiliations span { font-size: 13px; }
+  .affiliations a { display: grid; grid-template-columns: 5.9em minmax(0, 1fr); align-items: baseline; font-size: 13px; line-height: 1.4; }
+  .affiliations strong, .affiliations span { font-size: inherit; }
   .contact-links { gap: 4px 14px; font-size: 14px; }
   .videos, .stat-row, .journey { grid-template-columns: minmax(0, 1fr); }
   .fit > li { grid-template-columns: minmax(0, 1fr); gap: 6px; }

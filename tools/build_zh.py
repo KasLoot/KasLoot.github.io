@@ -70,8 +70,8 @@ INDEX = [
     ('aria-label="Watch the Intelligent Planner demo, 1 minute 32 seconds"', 'aria-label="观看 Intelligent Planner 演示，时长 1 分 32 秒"'),
     ('>Beijing</text>', '>北京</text>'),
     ('>Shanghai</text>', '>上海</text>'),
-    ('A flight from Beijing to Shanghai is delayed by two hours. See how the planner adjusts the first day of a three-day trip.',
-     '从北京飞往上海的航班延误了两小时。看看智能体如何调整上海三日游的首日行程。'),
+    ('The planner revises the first day in Shanghai when the flight is delayed by two hours.',
+     '从北京飞往上海的航班延误两小时后，智能体重新安排了上海三日游的首日行程。'),
     ('>Project details</a>', '>项目详情</a>'),
     # Research
     ('<h2 id="research-h">Research</h2>', '<h2 id="research-h">研究</h2>'),
