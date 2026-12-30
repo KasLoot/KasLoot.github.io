@@ -15,7 +15,7 @@
 <link rel="alternate" hreflang="zh-CN" href="https://kasloot.github.io/zh/">
 <link rel="alternate" hreflang="x-default" href="https://kasloot.github.io/">
 <link rel="icon" href="../assets/img/favicon.svg" type="image/svg+xml">
-<link rel="stylesheet" href="../assets/css/site.css?v=567f7e94">
+<link rel="stylesheet" href="../assets/css/site.css?v=8960d60e">
 </head>
 <body>
 <a class="skip" href="#main">跳到正文</a>
@@ -57,31 +57,63 @@
     </div>
   </section>
 
-  <section class="monitor-feature wrap" aria-labelledby="rb-feature-h" data-clips>
-    <div class="feature-head">
-      <h2 id="rb-feature-h"><a href="robobrain/">RoboBrain</a></h2>
-      <p>机器人任务的实时监控</p>
+  <section class="featured wrap" id="featured" aria-labelledby="featured-h">
+    <div class="featured-head">
+      <h2 id="featured-h">
+        <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="m14 3 7 7-3 1-4 4v4l-9-9h4l4-4zM9.5 14.5 3 21"/></svg>
+        精选演示
+      </h2>
+      <a href="#projects">全部项目 <svg width="15" height="15" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 2v12m-5-5 5 5 5-5"/></svg></a>
     </div>
-    <div class="frame-row">
-      <div class="console-frame">
-        <div class="bar">
-          <span class="mark" aria-hidden="true">R</span><span class="bar-title">实时运行录像</span>
-          <span class="clip-tabs" role="group" aria-label="选择实时运行录像">
-            <button type="button" data-clip="plug" aria-pressed="true" data-src="../assets/video/plug.mp4" data-poster="../assets/video/plug-poster.jpg" data-label="RoboBrain 监控机械臂插入 USB 插头，并标记插头旋转失败">插头插入</button>
-            <button type="button" data-clip="sort" aria-pressed="false" data-src="../assets/video/sort.mp4" data-poster="../assets/video/sort-poster.jpg" data-label="RoboBrain 监控一个人把砖块放进盒子、把线缆放到垫子上，画面叠加实时状态">物品分拣</button>
-          </span>
+    <div class="demo-switch" role="group" aria-label="选择演示项目">
+      <button type="button" aria-controls="featured-robobrain" aria-pressed="true">RoboBrain</button>
+      <button type="button" aria-controls="featured-planner" aria-pressed="false">Intelligent Planner</button>
+    </div>
+    <div class="featured-grid">
+      <article class="feature" id="featured-robobrain" aria-labelledby="rb-feature-h" data-clips>
+        <h3 id="rb-feature-h"><a href="robobrain/">RoboBrain</a></h3>
+        <div class="console-frame">
+          <div class="bar">
+            <span class="mark" aria-hidden="true">R</span><span class="bar-title">实时运行录像</span>
+            <span class="clip-tabs" role="group" aria-label="选择实时运行录像">
+              <button type="button" data-clip="plug" aria-pressed="true" data-src="../assets/video/plug.mp4" data-poster="../assets/video/plug-poster.jpg" data-label="RoboBrain 监控机械臂插入 USB 插头，并标记插头旋转失败">插头插入</button>
+              <button type="button" data-clip="sort" aria-pressed="false" data-src="../assets/video/sort.mp4" data-poster="../assets/video/sort-poster.jpg" data-label="RoboBrain 监控一个人把砖块放进盒子、把线缆放到垫子上，画面叠加实时状态">物品分拣</button>
+            </span>
+          </div>
+          <video src="../assets/video/plug.mp4" poster="../assets/video/plug-poster.jpg" autoplay muted playsinline preload="metadata" aria-label="RoboBrain 监控机械臂插入 USB 插头，并标记插头旋转失败"></video>
         </div>
-        <video src="../assets/video/plug.mp4" poster="../assets/video/plug-poster.jpg" autoplay muted playsinline preload="metadata" aria-label="RoboBrain 监控机械臂插入 USB 插头，并标记插头旋转失败"></video>
-      </div>
-      <div class="feature-text">
-        <p class="feature-caption" data-caption="plug">机械臂正在插入 USB 插头。RoboBrain 实时监控；为了便于看清状态变化，视频加速约 4 倍。第二次尝试时，插头在夹爪中发生旋转，RoboBrain 依据可见证据标记失败，并在任务重新开始后恢复监控。</p>
-        <p class="feature-caption" data-caption="sort" hidden>一个人正在把砖块放进盒子、把线缆放到垫子上。视觉语言模型检查每一帧新的相机画面，叠加信息显示任务是在正常进行、已经完成还是失败，以及已分拣好几组。</p>
-        <p class="muted">它在单块 GPU 上以 10–15 Hz 实时运行。你可以为任一视频生成自己的监控方案并回放。</p>
+        <div class="feature-notes">
+          <p class="feature-caption" data-caption="plug">机械臂第二次尝试插入 USB 插头时，RoboBrain 识别出插头发生旋转，并在重试时重新开始监控。视频约为 4 倍速。</p>
+          <p class="feature-caption" data-caption="sort" hidden>当操作员把积木放进盒子、把线缆放到垫子上时，RoboBrain 逐帧检查分拣进度，统计已完成的分组数。</p>
+        </div>
         <ul class="links">
           <li><a class="btn primary" href="robobrain/#try">用这些视频试一试</a></li>
           <li><a class="btn" href="robobrain/">工作原理</a></li>
         </ul>
-      </div>
+      </article>
+
+      <article class="feature" id="featured-planner" aria-labelledby="planner-feature-h">
+        <h3 id="planner-feature-h"><a href="#intelligent-planner">Intelligent Planner</a></h3>
+        <a class="planner-cover" href="../assets/video/intelligent-planner.mp4" aria-haspopup="dialog" aria-controls="planner-demo" aria-label="观看 Intelligent Planner 演示，时长 1 分 32 秒">
+          <svg class="trip-route" viewBox="0 0 140 216" aria-hidden="true">
+            <path d="M12 30C12 84 112 66 112 122S12 142 12 186" fill="none" stroke="#b3caff" stroke-width="2" stroke-dasharray="3 7" stroke-linecap="round"/>
+            <g fill="#b1cbff" stroke="#fff" stroke-width="2.5">
+              <circle cx="12" cy="20" r="6"/>
+              <circle cx="12" cy="196" r="6" fill="#bda3ff"/>
+            </g>
+            <text x="29" y="26">北京</text>
+            <text x="29" y="202">上海</text>
+            <path transform="translate(62 76) rotate(20)" fill="#fff" d="M16 0Q15-2.5 10-2.5H5L-3-15H-6L-3-2.5H-11L-14-7H-16L-14 0L-16 7H-14L-11 2.5H-3L-6 15H-3L5 2.5H10Q15 2.5 16 0Z"/>
+          </svg>
+          <img src="../assets/video/intelligent-planner-poster.jpg" width="640" height="1280" alt="">
+          <span class="play-time"><svg width="14" height="14" viewBox="0 0 14 14" fill="currentColor" aria-hidden="true"><path d="M3 1v12l10-6z"/></svg>1:32</span>
+        </a>
+        <p class="feature-caption">从北京飞往上海的航班延误了两小时。看看智能体如何调整上海三日游的首日行程。</p>
+        <ul class="links">
+          <li><a class="btn primary" href="../assets/video/intelligent-planner.mp4" aria-haspopup="dialog" aria-controls="planner-demo">观看演示</a></li>
+          <li><a class="btn" href="#intelligent-planner">项目详情</a></li>
+        </ul>
+      </article>
     </div>
   </section>
 
@@ -140,6 +172,25 @@
               <li><a class="btn primary" href="robobrain/">项目页面</a></li>
               <li><a class="btn" href="robobrain/#try">试一试</a></li>
               <li><a class="btn" href="https://github.com/KasLoot/RoboBrain">代码</a></li>
+            </ul>
+          </div>
+        </article>
+
+        <article class="plate" id="intelligent-planner" aria-labelledby="planner-h">
+          <a class="demo-preview" href="../assets/video/intelligent-planner.mp4" aria-haspopup="dialog" aria-controls="planner-demo">
+            <span>
+              <svg width="34" height="34" viewBox="0 0 34 34" aria-hidden="true"><circle cx="17" cy="17" r="17" fill="currentColor"/><path d="M14 10.5v13L24 17z" fill="var(--card)"/></svg>
+              观看演示
+              <small>1:32</small>
+            </span>
+            <img src="../assets/video/intelligent-planner-poster.jpg" width="640" height="1280" loading="lazy" alt="">
+          </a>
+          <div>
+            <h3 id="planner-h"><a href="https://github.com/KasLoot/Intelligent_Planner">Intelligent Planner</a></h3>
+            <p class="meta"><span>2026 年 5 月</span><span>小组项目，由我主导设计与开发</span></p>
+            <p>这款基于视觉语言模型的旅行智能体可以规划多日行程、推荐景点、管理预算，还能帮用户订票、预订餐厅和酒店。</p>
+            <ul class="links">
+              <li><a class="btn" href="https://github.com/KasLoot/Intelligent_Planner">代码</a></li>
             </ul>
           </div>
         </article>
@@ -255,25 +306,6 @@
           </div>
         </article>
 
-        <article class="plate" id="intelligent-planner" aria-labelledby="planner-h">
-          <a class="demo-preview" href="../assets/video/intelligent-planner.mp4" aria-haspopup="dialog" aria-controls="planner-demo">
-            <span>
-              <svg width="34" height="34" viewBox="0 0 34 34" aria-hidden="true"><circle cx="17" cy="17" r="17" fill="currentColor"/><path d="M14 10.5v13L24 17z" fill="var(--card)"/></svg>
-              观看演示
-              <small>1:32</small>
-            </span>
-            <img src="../assets/video/intelligent-planner-poster.jpg" width="640" height="1280" loading="lazy" alt="">
-          </a>
-          <div>
-            <h3 id="planner-h"><a href="https://github.com/KasLoot/Intelligent_Planner">Intelligent Planner</a></h3>
-            <p class="meta"><span>2026 年 5 月</span><span>小组项目，由我主导设计与开发</span></p>
-            <p>这款基于视觉语言模型的旅行智能体可以规划多日行程、推荐景点、管理预算，还能帮用户订票、预订餐厅和酒店。</p>
-            <ul class="links">
-              <li><a class="btn" href="https://github.com/KasLoot/Intelligent_Planner">代码</a></li>
-            </ul>
-          </div>
-        </article>
-
         <article class="plate" id="query-distribution-system" aria-labelledby="query-h">
           <header>
             <h3 id="query-h"><a href="https://github.com/KasLoot/Query_Distribution_System">Query Distribution System</a></h3>
@@ -379,6 +411,6 @@
     <span><a href="mailto:slyx361@outlook.com">邮箱</a>&nbsp;&nbsp; <a href="mailto:yuxin.liu.23@ucl.ac.uk">UCL 邮箱</a>&nbsp;&nbsp; <a href="https://github.com/KasLoot">GitHub</a>&nbsp;&nbsp; <a href="https://www.linkedin.com/in/yuxin-liu-a08b32296/">LinkedIn</a></span>
   </div>
 </footer>
-<script src="../assets/js/site.js?v=6029739b" defer></script>
+<script src="../assets/js/site.js?v=2b816395" defer></script>
 </body>
 </html>
