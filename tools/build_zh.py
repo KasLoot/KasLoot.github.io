@@ -175,11 +175,9 @@ INDEX = [
     ('<li><b>VLM</b><span>planned fallback for situations the execution agent cannot recover from</span></li>', '<li><b>VLM</b><span>计划在执行智能体无法自行恢复时提供后备控制</span></li>'),
     ('<li><b>4 uses</b><span>intended applications in industrial task management, data collection, household robots and service robots</span></li>',
      '<li><b>4 类应用</b><span>预期用于工业任务管理、数据采集、家用机器人和服务机器人</span></li>'),
-    # Earlier projects
-    ('<h3 class="sub-title">Earlier projects</h3>', '<h3 class="sub-title">早期项目</h3>'),
-    ('<span class="when">May 2026</span>', '<span class="when">2026 年 5 月</span>'),
-    ('<span class="when">Oct 2025</span>', '<span class="when">2025 年 10 月</span>'),
-    ('<span class="role">Group project, I led design and development</span>', '<span class="role">小组项目，由我主导设计与开发</span>'),
+    # Projects: Intelligent Planner
+    ('<p class="meta"><span>May 2026</span><span>Group project, I led design and development</span></p>',
+     '<p class="meta"><span>2026 年 5 月</span><span>小组项目，由我主导设计与开发</span></p>'),
     ('<p>This travel agent uses a vision-language model to plan multi-day trips, suggest places to visit, track budgets and book transport, restaurants and hotels.</p>',
      '<p>这款基于视觉语言模型的旅行智能体可以规划多日行程、推荐景点、管理预算，还能帮用户订票、预订餐厅和酒店。</p>'),
     ('Watch demo', '观看演示'),
@@ -191,14 +189,17 @@ INDEX = [
     ('<span>0:00</span>Plan a trip', '<span>0:00</span>规划行程'),
     ('<span>0:25</span>Compare plans', '<span>0:25</span>对比方案'),
     ('<span>1:06</span>Flight delay', '<span>1:06</span>航班延误'),
+    # Projects: Query Distribution System
+    ('<p class="meta"><span>Oct 2025</span><span>Group project, I led design and development</span></p>',
+     '<p class="meta"><span>2025 年 10 月</span><span>小组项目，由我主导设计与开发</span></p>'),
     ('<p>A vision-language agent that turns customer feedback into feature or fix requests, then assigns an owner and a priority.</p>',
      '<p>这个视觉语言智能体把客户反馈转化为功能需求或修复请求，并为每项请求分配负责人、确定优先级。</p>'),
-    ('<h4>Real-time detection and tracking of marine animals</h4><span class="role">BSc dissertation, University of Birmingham</span>',
-     '<h4>海洋动物实时检测与跟踪</h4><span class="role">伯明翰大学本科毕业论文</span>'),
+    # Projects: marine animal tracking
+    ('<h3 id="marine-h">Real-time detection and tracking of marine animals</h3>', '<h3 id="marine-h">海洋动物实时检测与跟踪</h3>'),
+    ('<p class="meta"><span>Jan – Jun 2023</span><span>BSc dissertation, University of Birmingham</span></p>',
+     '<p class="meta"><span>2023 年 1 月至 6 月</span><span>伯明翰大学本科毕业论文</span></p>'),
     ('<p>I annotated footage of animals passing behind obstacles, trained a convolutional detector and tracker, and used a Kalman filter to stabilise the tracks.</p>',
      '<p>我标注了动物被障碍物遮挡时的画面，训练了基于卷积神经网络的检测与跟踪模型，并用卡尔曼滤波稳定跟踪轨迹。</p>'),
-    ('<span class="when">Jan – Jun 2023</span>',
-     '<span class="when">2023 年 1 月至 6 月</span>'),
     # Publications
     ('<h2 id="pubs-h">Publications</h2>', '<h2 id="pubs-h">论文</h2>'),
     ('<p class="contrib">I helped curate pathology image data and validate MamCancerX, a multiple-instance learning model for classifying whole-slide images, evaluated on CAMELYON16 and BRACS.</p>',

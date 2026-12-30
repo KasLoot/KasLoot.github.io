@@ -14,7 +14,7 @@
 <link rel="alternate" hreflang="zh-CN" href="https://kasloot.github.io/zh/">
 <link rel="alternate" hreflang="x-default" href="https://kasloot.github.io/">
 <link rel="icon" href="assets/img/favicon.svg" type="image/svg+xml">
-<link rel="stylesheet" href="assets/css/site.css?v=c2cc8ba9">
+<link rel="stylesheet" href="assets/css/site.css?v=567f7e94">
 </head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
@@ -127,7 +127,7 @@
             <figure><video src="assets/video/sort.mp4" poster="assets/video/sort-poster.jpg" controls muted playsinline preload="none" aria-label="RoboBrain monitoring a sorting task with progress tracking"></video><figcaption>Sorting with progress tracking</figcaption></figure>
           </div>
           <div>
-            <h3 id="rb-h"><a href="robobrain/" style="color:inherit;text-decoration:none">RoboBrain</a></h3>
+            <h3 id="rb-h"><a href="robobrain/">RoboBrain</a></h3>
             <p class="meta"><span>Jun 2026 – present</span><span>Individual project</span></p>
             <p>A real-time, closed-loop monitor for robot tasks. Separate success and failure specialists each ask a vision-language model one narrow question about the current frame, and a positive answer must survive a short verification round before the status changes. A Task Builder drafts the whole monitoring setup from a plain-language description and a scene photo.</p>
             <ul class="facts">
@@ -164,7 +164,7 @@
             <figcaption>Architecture, simplified from the thesis</figcaption>
           </figure>
           <div>
-            <h3 id="pm-h"><a href="prefmem/" style="color:inherit;text-decoration:none">PrefMem</a></h3>
+            <h3 id="pm-h"><a href="prefmem/">PrefMem</a></h3>
             <p class="meta"><span>Apr – Sep 2026</span><span>MSc dissertation, UCL</span><span>Supervisor: Dr Valerio Modugno</span></p>
             <p>For my MSc dissertation, I built a system that plans robot tasks around user preferences and checks the outcome of each step. It stores preferences with consent and uses a three-stage filter to select those relevant to the user and task. It screens commands before execution, and an independent validator checks the final scene for unfinished work.</p>
             <ul class="facts">
@@ -254,47 +254,64 @@
           </div>
         </article>
 
-        <h3 class="sub-title">Earlier projects</h3>
-        <ul class="rows">
-          <li id="intelligent-planner">
-            <span class="when">May 2026</span>
-            <div class="planner-entry">
-              <div>
-                <h4><a href="https://github.com/KasLoot/Intelligent_Planner">Intelligent Planner</a></h4>
-                <span class="role">Group project, I led design and development</span>
-                <p>This travel agent uses a vision-language model to plan multi-day trips, suggest places to visit, track budgets and book transport, restaurants and hotels.</p>
-              </div>
-              <a class="demo-preview" href="assets/video/intelligent-planner.mp4" aria-haspopup="dialog" aria-controls="planner-demo">
-                <span>
-                  <svg width="34" height="34" viewBox="0 0 34 34" aria-hidden="true"><circle cx="17" cy="17" r="17" fill="currentColor"/><path d="M14 10.5v13L24 17z" fill="var(--card)"/></svg>
-                  Watch demo
-                  <small>1:32</small>
-                </span>
-                <img src="assets/video/intelligent-planner-poster.jpg" width="640" height="1280" loading="lazy" alt="">
-              </a>
-            </div>
-          </li>
-          <li><span class="when">Oct 2025</span><div><h4><a href="https://github.com/KasLoot/Query_Distribution_System">Query Distribution System</a></h4><span class="role">Group project, I led design and development</span><p>A vision-language agent that turns customer feedback into feature or fix requests, then assigns an owner and a priority.</p></div></li>
-          <li><span class="when">Jan – Jun 2023</span><div><h4>Real-time detection and tracking of marine animals</h4><span class="role">BSc dissertation, University of Birmingham</span><p>I annotated footage of animals passing behind obstacles, trained a convolutional detector and tracker, and used a Kalman filter to stabilise the tracks.</p></div></li>
-        </ul>
-        <dialog class="demo-dialog" id="planner-demo" aria-labelledby="planner-title" aria-describedby="planner-summary">
-          <button type="button" class="demo-close" aria-label="Close demo" autofocus>
-            <svg width="18" height="18" viewBox="0 0 18 18" aria-hidden="true"><path d="M3 3l12 12M3 15L15 3" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>
-          </button>
-          <video controls muted playsinline preload="none" src="assets/video/intelligent-planner.mp4" poster="assets/video/intelligent-planner-poster.jpg" aria-label="Intelligent Planner demo in Chinese"></video>
-          <div class="demo-info">
-            <h3 id="planner-title">Intelligent Planner</h3>
-            <p id="planner-summary">A traveller compares three plans for a three-day trip from Beijing to Shanghai. When the flight is delayed by two hours, the planner adjusts the first day.</p>
-            <div class="demo-chapters" role="group" aria-label="Video chapters">
-              <button type="button" data-seconds="0" aria-current="true"><span>0:00</span>Plan a trip</button>
-              <button type="button" data-seconds="25"><span>0:25</span>Compare plans</button>
-              <button type="button" data-seconds="66"><span>1:06</span>Flight delay</button>
-            </div>
+        <article class="plate" id="intelligent-planner" aria-labelledby="planner-h">
+          <a class="demo-preview" href="assets/video/intelligent-planner.mp4" aria-haspopup="dialog" aria-controls="planner-demo">
+            <span>
+              <svg width="34" height="34" viewBox="0 0 34 34" aria-hidden="true"><circle cx="17" cy="17" r="17" fill="currentColor"/><path d="M14 10.5v13L24 17z" fill="var(--card)"/></svg>
+              Watch demo
+              <small>1:32</small>
+            </span>
+            <img src="assets/video/intelligent-planner-poster.jpg" width="640" height="1280" loading="lazy" alt="">
+          </a>
+          <div>
+            <h3 id="planner-h"><a href="https://github.com/KasLoot/Intelligent_Planner">Intelligent Planner</a></h3>
+            <p class="meta"><span>May 2026</span><span>Group project, I led design and development</span></p>
+            <p>This travel agent uses a vision-language model to plan multi-day trips, suggest places to visit, track budgets and book transport, restaurants and hotels.</p>
+            <ul class="links">
+              <li><a class="btn" href="https://github.com/KasLoot/Intelligent_Planner">Code</a></li>
+            </ul>
           </div>
-        </dialog>
+        </article>
+
+        <article class="plate" id="query-distribution-system" aria-labelledby="query-h">
+          <header>
+            <h3 id="query-h"><a href="https://github.com/KasLoot/Query_Distribution_System">Query Distribution System</a></h3>
+            <p class="meta"><span>Oct 2025</span><span>Group project, I led design and development</span></p>
+          </header>
+          <div>
+            <p>A vision-language agent that turns customer feedback into feature or fix requests, then assigns an owner and a priority.</p>
+            <ul class="links">
+              <li><a class="btn" href="https://github.com/KasLoot/Query_Distribution_System">Code</a></li>
+            </ul>
+          </div>
+        </article>
+
+        <article class="plate" id="marine-animal-tracking" aria-labelledby="marine-h">
+          <header>
+            <h3 id="marine-h">Real-time detection and tracking of marine animals</h3>
+            <p class="meta"><span>Jan – Jun 2023</span><span>BSc dissertation, University of Birmingham</span></p>
+          </header>
+          <p>I annotated footage of animals passing behind obstacles, trained a convolutional detector and tracker, and used a Kalman filter to stabilise the tracks.</p>
+        </article>
       </div>
     </div>
   </section>
+
+  <dialog class="demo-dialog" id="planner-demo" aria-labelledby="planner-title" aria-describedby="planner-summary">
+    <button type="button" class="demo-close" aria-label="Close demo" autofocus>
+      <svg width="18" height="18" viewBox="0 0 18 18" aria-hidden="true"><path d="M3 3l12 12M3 15L15 3" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>
+    </button>
+    <video controls muted playsinline preload="none" src="assets/video/intelligent-planner.mp4" poster="assets/video/intelligent-planner-poster.jpg" aria-label="Intelligent Planner demo in Chinese"></video>
+    <div class="demo-info">
+      <h3 id="planner-title">Intelligent Planner</h3>
+      <p id="planner-summary">A traveller compares three plans for a three-day trip from Beijing to Shanghai. When the flight is delayed by two hours, the planner adjusts the first day.</p>
+      <div class="demo-chapters" role="group" aria-label="Video chapters">
+        <button type="button" data-seconds="0" aria-current="true"><span>0:00</span>Plan a trip</button>
+        <button type="button" data-seconds="25"><span>0:25</span>Compare plans</button>
+        <button type="button" data-seconds="66"><span>1:06</span>Flight delay</button>
+      </div>
+    </div>
+  </dialog>
 
   <section class="section" id="publications" aria-labelledby="pubs-h">
     <div class="wrap section-grid">
