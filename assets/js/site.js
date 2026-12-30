@@ -66,6 +66,34 @@ document.querySelectorAll("[data-clips]").forEach((root) => {
   });
 });
 
+// Keep the direct video link usable without dialog support and in new tabs.
+document.querySelectorAll(".demo-preview").forEach((link) => {
+  const dialog = document.getElementById(link.getAttribute("aria-controls"));
+  if (!dialog?.showModal) return;
+  const video = dialog.querySelector("video");
+  const chapters = [...dialog.querySelectorAll("[data-seconds]")];
+  const play = () => video.play().catch(() => {}); // Native controls remain available.
+  link.addEventListener("click", (event) => {
+    if (event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
+    event.preventDefault();
+    dialog.showModal();
+    play();
+  });
+  dialog.querySelector(".demo-close").addEventListener("click", () => dialog.close());
+  dialog.addEventListener("click", (event) => {
+    if (event.target === dialog) dialog.close();
+  });
+  dialog.addEventListener("close", () => video.pause());
+  chapters.forEach((button) => button.addEventListener("click", () => {
+    video.currentTime = Number(button.dataset.seconds);
+    play();
+  }));
+  video.addEventListener("timeupdate", () => {
+    const current = chapters.filter((button) => Number(button.dataset.seconds) <= video.currentTime).pop();
+    chapters.forEach((button) => button.setAttribute("aria-current", String(button === current)));
+  });
+});
+
 // Respect reduced motion: stop autoplaying loops and show their controls instead.
 if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
   document.querySelectorAll("video[autoplay]").forEach((v) => { v.pause(); v.removeAttribute("autoplay"); v.controls = true; });
