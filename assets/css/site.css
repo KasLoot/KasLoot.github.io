@@ -222,6 +222,7 @@ html:lang(zh) .venue { font-style: normal; }
 .rows .role { font-family: var(--sans); font-size: 14px; color: var(--graphite); }
 
 /* The portrait demo stays compact in the list and opens at the screen's height. */
+#intelligent-planner { scroll-margin-top: 48px; }
 .planner-entry { display: grid; grid-template-columns: minmax(0, 1fr) 264px; gap: 24px; align-items: center; }
 .demo-preview {
   display: grid; grid-template-columns: 1fr 144px; height: 128px; padding-right: 6px;
@@ -257,15 +258,25 @@ html:has(.demo-dialog[open]) { overflow: hidden; }
   .planner-entry { grid-template-columns: minmax(0, 1fr); gap: 12px; }
   .demo-preview { width: min(100%, 300px); }
 }
-@media (max-width: 659px) {
-  #intelligent-planner { scroll-margin-top: 68px; }
-  .demo-dialog[open] { width: 440px; grid-template-columns: minmax(0, 1fr); }
+@media (max-height: 480px) and (min-width: 500px) {
+  .demo-dialog[open] { grid-template-columns: 46vh minmax(0, 328px); }
+  .demo-info { padding: 16px 18px 12px; }
+  .demo-info h3 { font-size: 21px; padding-right: 34px; }
+  .demo-info p { margin: 8px 0 12px; font-size: 14px; line-height: 1.4; }
+  .demo-chapters button { padding: 9px 12px; }
+}
+@media (max-width: 659px) and (min-height: 481px), (max-width: 499px) {
+  #intelligent-planner { scroll-margin-top: 116px; }
+  .demo-dialog[open] {
+    width: 440px; height: calc(100vh - 24px); height: min(100dvh - 24px, 1040px);
+    grid-template-columns: minmax(0, 1fr); grid-template-rows: auto minmax(120px, 1fr) auto auto;
+  }
   .demo-info { display: contents; }
   .demo-info h3 { grid-row: 1; font-size: 21px; padding: 14px 52px 14px 16px; }
-  .demo-dialog video { height: calc(100vh - 240px); height: clamp(240px, 100dvh - 240px, 832px); object-fit: contain; }
+  .demo-dialog video { height: 100%; min-height: 0; object-fit: contain; }
   .demo-info p { grid-row: 4; margin: 0 16px 14px; font-size: 14px; line-height: 1.4; }
-  .demo-chapters { grid-template-columns: repeat(3, 1fr); margin: 10px; }
-  .demo-chapters button { flex-direction: column; justify-content: center; padding: 8px 2px; gap: 2px; font-size: 13px; }
+  .demo-chapters { grid-template-columns: 1fr 1.2fr 1fr; margin: 10px; }
+  .demo-chapters button { flex-direction: column; justify-content: center; padding: 8px 2px; gap: 2px; font-size: clamp(12px, 3.5vw, 13px); }
 }
 
 /* publications */
