@@ -130,7 +130,8 @@ html:lang(zh) .venue { font-style: normal; }
 .feature h3 a:hover { color: var(--signal); }
 .feature .links { align-self: end; }
 .feature-notes { display: grid; }
-.feature-caption { grid-area: 1 / 1; margin: 0; line-height: 1.45; color: var(--graphite); }
+.feature-notes .feature-caption { grid-area: 1 / 1; }
+.feature-caption { margin: 0; line-height: 1.45; color: var(--graphite); }
 .feature-caption[hidden] { display: block; visibility: hidden; }
 .console-frame { background: #0f141b; border-radius: 14px; overflow: hidden; box-shadow: 0 1px 0 var(--rule), 0 18px 40px -24px rgba(18, 27, 39, .45); }
 .console-frame .bar { display: flex; align-items: center; gap: 10px; padding: 9px 14px; font-family: var(--sans); font-size: 13px; color: #b9c3d2; background: #161d27; }
@@ -579,6 +580,7 @@ html:has(.demo-dialog[open]) { overflow: hidden; }
 }
 @media (max-width: 700px) {
   body { font-size: 18px; }
+  .featured { scroll-margin-top: 60px; }
   .hero { padding-block: 24px; }
   .hero-grid { grid-template-columns: clamp(70px, 21vw, 110px) minmax(0, 1fr); gap: 0 16px; }
   .hero-grid > div { display: contents; }
