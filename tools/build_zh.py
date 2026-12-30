@@ -25,7 +25,7 @@ COMMON = [
     ('>Projects</a>', '>项目</a>'),
     ('>Publications</a>', '>论文</a>'),
     ('>Experience</a>', '>经历</a>'),
-    ('Yuxin_Liu_CV.pdf">CV</a>', 'Yuxin_Liu_CV.pdf">简历</a>'),
+    ('Yuxin_Liu_CV.pdf">CV</a>', 'Yuxin_Liu-CV-CN.pdf">简历</a>'),
     ('<span>Yuxin Liu, London. Updated December 2026.</span>', '<span>Yuxin Liu，伦敦。更新于 2026 年 12 月。</span>'),
     ('>Email</a>', '>邮箱</a>'),
     ('>UCL email</a>', '>UCL 邮箱</a>'),
@@ -48,7 +48,7 @@ INDEX = [
     ('<strong>UCL</strong><span>MSc Robotics and AI, teaching assistant</span>', '<strong>UCL</strong><span>机器人与人工智能硕士，助教</span>'),
     ('<strong>AgiBot</strong><span>Robot data collection</span>', '<strong>智元机器人</strong><span>机器人数据采集</span>'),
     ('<strong>Xiaomi</strong><span>Robot-dog navigation</span>', '<strong>小米</strong><span>机器狗导航</span>'),
-    ('>CV (PDF)</a>', '>英文简历（PDF）</a>'),
+    ('Yuxin_Liu_CV.pdf">CV (PDF)</a>', 'Yuxin_Liu-CV-CN.pdf">中文简历（PDF）</a>'),
     # RoboBrain showcase
     ('<p>Real-time monitoring for robot tasks</p>', '<p>机器人任务的实时监控</p>'),
     ('<span class="bar-title">Live run recording</span>', '<span class="bar-title">实时运行录像</span>'),
